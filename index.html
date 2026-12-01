@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduForge Pro – Learn to Code, Worldwide</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <div class="logo" onclick="switchPage('home')"><span class="logo-mark"><i class="fa-solid fa-code"></i></span>EduForge Pro</div>
+    <button class="icon-btn menu-btn" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links">
+      <a class="nav-link active" data-page="home">Home</a>
+      <a class="nav-link" data-page="catalog">All Courses</a>
+      <a class="nav-link" data-page="first-secondary">1st Secondary</a>
+      <a class="nav-link" data-page="second-secondary">2nd Secondary</a>
+      <a class="nav-link" data-page="dashboard">Dashboard</a>
+      <a class="nav-link" data-page="community">Community</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+      <button class="icon-btn" onclick="switchPage('cart')" title="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="badge" id="cartCount">0</span></button>
+      <div id="authHeaderContainer"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="home-page" class="page active">
+    <div class="hero">
+      <div>
+        <h1>Learn to code with a curriculum that grows with you</h1>
+        <p>From first HTML tags in secondary school to production-grade engineering, learn at your own pace with instructors from around the world.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="switchPage('catalog')">Browse courses</button>
+          <button class="btn-ghost" onclick="switchPage('first-secondary')">Start in school track</button>
+        </div>
+        <div class="hero-stats">
+          <div><b id="statCourses">0</b><span>Courses</span></div>
+          <div><b id="statStudents">0</b><span>Learners</span></div>
+          <div><b id="statCats">0</b><span>Topics</span></div>
+        </div>
+      </div>
+      <div class="hero-code" aria-hidden="true">
+        <div class="code-dots"><i></i><i></i><i></i></div>
+<pre>&lt;<em>section</em> class="<u>future</u>"&gt;
+  &lt;h1&gt;Hello, world&lt;/h1&gt;
+&lt;/<em>section</em>&gt;
+
+<em>const</em> you = learn(<u>"code"</u>);
+you.build(<u>"anything"</u>);</pre>
+      </div>
+    </div>
+    <h2 class="section-title">Explore by topic</h2>
+    <div class="chips" id="homeChips"></div>
+    <h2 class="section-title">Top rated courses</h2>
+    <div class="courses-grid" id="homeGrid"></div>
+  </section>
+
+  <section id="catalog-page" class="page">
+    <h2 class="section-title">Course catalog</h2>
+    <div class="filter-bar">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="searchInput" placeholder="Search courses or instructors" oninput="renderCatalog()"></div>
+      <select id="categoryFilter" onchange="renderCatalog()"></select>
+      <select id="levelFilter" onchange="renderCatalog()">
+        <option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+      </select>
+      <select id="sortFilter" onchange="renderCatalog()">
+        <option value="popular">Most popular</option><option value="rating">Highest rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <p class="result-count" id="resultCount"></p>
+    <div class="courses-grid" id="catalogGrid"></div>
+  </section>
+
+  <section id="first-secondary-page" class="page">
+    <div class="page-head"><h2>1st Secondary curriculum</h2><p>HTML5 structure, CSS styling basics and first steps in JavaScript logic.</p></div>
+    <div class="courses-grid" id="firstSecondaryGrid"></div>
+  </section>
+
+  <section id="second-secondary-page" class="page">
+    <div class="page-head"><h2>2nd Secondary curriculum</h2><p>Flexbox and Grid layouts, DOM manipulation and interactive mini-apps.</p></div>
+    <div class="courses-grid" id="secondSecondaryGrid"></div>
+  </section>
+
+  <section id="details-page" class="page"><div id="courseDetailsContent"></div></section>
+
+  <section id="dashboard-page" class="page">
+    <h2 class="section-title">My learning</h2>
+    <div class="dashboard-stats">
+      <div class="stat-card"><h3>Enrolled courses</h3><div class="value" id="enrolledCount">0</div></div>
+      <div class="stat-card"><h3>Completed projects</h3><div class="value">4</div></div>
+      <div class="stat-card"><h3>Certificates earned</h3><div class="value">1</div></div>
+    </div>
+    <h2 class="section-title">My enrolled courses</h2>
+    <div class="courses-grid" id="myCoursesGrid"></div>
+  </section>
+
+  <section id="cart-page" class="page">
+    <h2 class="section-title">Shopping cart</h2>
+    <div class="cart-layout">
+      <div class="cart-items-list" id="cartItemsList"></div>
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div class="summary-row total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+        <button class="btn-primary block" onclick="checkout()">Complete enrollment</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="community-page" class="page">
+    <h2 class="section-title">Student discussion hub</h2>
+    <div class="community-grid">
+      <div class="panel">
+        <h3>Ask a question</h3>
+        <textarea id="communityInput" placeholder="Ask about HTML, CSS, JS or anything you're building"></textarea>
+        <button class="btn-primary block" onclick="postDiscussion()">Post discussion</button>
+      </div>
+      <div class="panel"><h3>Community feed</h3><div id="discussionFeed"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 EduForge Pro. Learn to code, anywhere.</footer>
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuthModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="modalTitle">Welcome back</h3>
+    <div class="modal-subtitle" id="modalSubtitle">Sign in to your EduForge Pro account</div>
+    <div class="form-group" id="nameGroup" hidden><label>Full name</label><input type="text" id="regNameInput" placeholder="Your full name"></div>
+    <div class="form-group"><label>Email or username</label><input type="text" id="authEmailInput" placeholder="Enter email or username"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="authPasswordInput" placeholder="••••••••"></div>
+    <button class="btn-primary block" id="authSubmitBtn" onclick="handleAuthSubmit()">Sign in</button>
+    <div class="auth-switch" id="authSwitchText"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
